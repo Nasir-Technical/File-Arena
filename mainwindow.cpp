@@ -43,6 +43,19 @@ MainWindow::MainWindow(QWidget *parent)
     QMenu::item:selected {
         background-color: #0078d7;
     }
+
+    QToolBar {
+        background-color: #2d2d2d;
+        border: none;
+    }
+
+    QToolButton {
+        padding: 6px;
+    }
+
+    QToolButton:hover {
+        background-color: #444;
+    }
 )");
 
     ui->listView->setContextMenuPolicy(Qt::CustomContextMenu);
@@ -244,7 +257,24 @@ MainWindow::MainWindow(QWidget *parent)
             ui->listView->setRootIndex(index);
         }
     });
-}
+
+    // Refresh Button
+    connect(ui->actionRefresh, &QAction::triggered, this, [=](){
+        ui->listView->setRootIndex(ui->listView->rootIndex());
+    });
+
+    // Back Button
+    connect(ui->actionBack, &QAction::triggered, this, [=](){
+
+        QModelIndex currentIndex = ui->listView->rootIndex();
+        QModelIndex parentIndex = currentIndex.parent();
+
+        if(parentIndex.isValid()){
+            ui->listView->setRootIndex(parentIndex);
+            ui->treeView->setRootIndex(parentIndex);
+        }
+    });
+};
 
 
 MainWindow::~MainWindow()
